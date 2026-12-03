@@ -18,11 +18,15 @@
                 <ul class="space-y-2.5 text-xs sm:text-sm text-content-secondary">
                     <li><a class="hover:text-brand-primary transition-colors" href="{{ route('register', ['role' => 'owner']) }}">Daftarkan Lapangan</a></li>
                     <li><a class="hover:text-brand-primary transition-colors" href="{{ route('login') }}">Masuk Dashboard</a></li>
+                    <li><a class="hover:text-brand-primary transition-colors" href="{{ route('about') }}">rehan1283@student.unri.ac.id</a></li>
                 </ul>
             </div>
         </div>
         <div class="border-t border-white/[0.08] mt-8 pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-content-muted">
-            <span>© {{ date('Y') }} SportBook. Play · Book · Enjoy.</span>
+            <div class="flex flex-col items-center sm:items-start gap-1">
+                <span>© {{ date('Y') }} SPORTBOOK-Rehan-2403111283.</span>
+                
+            </div>
             <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-brand-primary shadow-[0_0_8px_#2EE57D]"></span> All systems operational</span>
         </div>
     </div>

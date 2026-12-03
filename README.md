@@ -4,6 +4,22 @@
 
 Tampilan mengikuti sistem desain `DESIGN.md` (Nocturnal Dark UI, Emerald Glow, Liquid Glass) dan referensi `Tampilan_UI.html`.
 
+## Tangkapan Layar
+
+| Beranda | Login | Dashboard |
+|---|---|---|
+| [![Beranda SportBook](./docs/screenshots/homepage.png)](./docs/screenshots/homepage.png) | [![Login SportBook](./docs/screenshots/login.png)](./docs/screenshots/login.png) | [![Dashboard SportBook](./docs/screenshots/dashboard.png)](./docs/screenshots/dashboard.png) |
+
+## Informasi Pengembang
+
+Website SportBook dikembangkan oleh:
+
+- **Nama:** Rehan
+- **NIM:** 2403111283
+- **Email:** [rehan1283@student.unri.ac.id](mailto:rehan1283@student.unri.ac.id)
+
+Informasi ini ditampilkan sebagai atribusi kepemilikan proyek dan tidak boleh dihapus atau diubah tanpa izin pengembang.
+
 ## Teknologi
 
 - Laravel 13 (monolith, Blade) dan PHP 8.3+
