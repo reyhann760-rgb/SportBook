@@ -2,7 +2,6 @@
 
 **SportBook** adalah platform marketplace berbasis website yang menghubungkan pelanggan dengan banyak pemilik fasilitas olahraga. Pelanggan dapat mencari lapangan, melihat fasilitas dan harga, memeriksa jadwal yang tersedia, memesan, membayar, dan memberi ulasan. Pemilik mengelola tempat, lapangan, harga, dan reservasi. Administrator mengawasi seluruh platform.
 
-Tampilan mengikuti sistem desain `DESIGN.md` (Nocturnal Dark UI, Emerald Glow, Liquid Glass) dan referensi `Tampilan_UI.html`.
 
 ## Tangkapan Layar
 
