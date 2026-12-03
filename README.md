@@ -1,58 +1,114 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SportBook — Marketplace Booking Lapangan Olahraga (Laravel 13)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**SportBook** adalah platform marketplace berbasis website yang menghubungkan pelanggan dengan banyak pemilik fasilitas olahraga. Pelanggan dapat mencari lapangan, melihat fasilitas dan harga, memeriksa jadwal yang tersedia, memesan, membayar, dan memberi ulasan. Pemilik mengelola tempat, lapangan, harga, dan reservasi. Administrator mengawasi seluruh platform.
 
-## About Laravel
+Tampilan mengikuti sistem desain `DESIGN.md` (Nocturnal Dark UI, Emerald Glow, Liquid Glass) dan referensi `Tampilan_UI.html`.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Teknologi
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Laravel 13 (monolith, Blade) dan PHP 8.3+
+- MySQL
+- Tailwind CSS (via CDN Play, tanpa proses build) dan JavaScript
+- Chart.js (CDN) untuk grafik dashboard
+- Laravel Authentication (session) dengan middleware role
+- DomPDF (`dompdf/dompdf`) untuk laporan PDF
+- Lucide Icons (CDN)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+> Karena Tailwind, Chart.js, Lucide, dan Google Fonts dimuat dari CDN, komputer Anda perlu terhubung internet saat membuka aplikasi. Node.js/npm **tidak diperlukan**.
 
-## Learning Laravel
+## Fitur
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+**Publik**: beranda sesuai desain, pencarian + filter lokasi/kategori/urutan, daftar lapangan, detail lapangan (fasilitas, daftar lapangan, ulasan), halaman Tentang dan Bantuan.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+**Pelanggan**: registrasi/login, booking dengan slot jam real-time (cek bentrok), durasi 1–4 jam, pembayaran (simulasi: VA, e-wallet, QRIS, bayar di tempat), riwayat dan filter booking, pembatalan (minimal 2 jam sebelum main), ulasan setelah booking selesai, edit profil. Booking belum dibayar dibatalkan otomatis setelah 60 menit.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+**Pemilik Lapangan**: dashboard statistik + grafik (Chart.js), CRUD tempat olahraga (upload foto), CRUD lapangan dan harga per jam, kelola reservasi (konfirmasi, selesai, batalkan, tandai lunas), laporan PDF per periode. Tempat baru berstatus *menunggu persetujuan* administrator.
 
-## Agentic Development
+**Administrator**: dashboard platform + grafik, manajemen pengguna (tambah, aktif/nonaktif, hapus), moderasi tempat (setujui/tangguhkan/hapus), CRUD kategori olahraga, semua reservasi, laporan PDF seluruh platform.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Persyaratan Sistem
+
+- PHP 8.3 atau lebih baru, dengan ekstensi: `mbstring`, `openssl`, `pdo_mysql`, `tokenizer`, `xml`, `ctype`, `fileinfo`, `gd` (atau `imagick`), `dom`
+- Composer 2
+- MySQL 8 / MariaDB 10.6+
+- Koneksi internet (untuk CDN)
+
+## Instalasi
 
 ```bash
-composer require laravel/boost --dev
+# 1. Masuk ke folder project
+cd sportbook
 
-php artisan boost:install
+# 2. Pasang dependensi PHP
+composer install
+
+# 3. Salin file environment dan buat APP_KEY
+cp .env.example .env          # Windows: copy .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### Konfigurasi `.env`
 
-## Contributing
+Sesuaikan koneksi database:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=sportbook
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## Code of Conduct
+### Membuat database MySQL
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```sql
+CREATE DATABASE sportbook CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
 
-## Security Vulnerabilities
+### Migration, seeder, dan storage
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+php artisan migrate --seed     # membuat tabel + data awal
+php artisan storage:link       # agar foto upload dapat diakses
+```
 
-## License
+### Menjalankan aplikasi
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan serve
+```
+
+Buka <http://localhost:8000>. Untuk mengulang dari awal: `php artisan migrate:fresh --seed`.
+
+## Akun Demo
+
+Kata sandi semua akun: **`password`**
+
+| Role | Email |
+|------|-------|
+| Administrator | `admin@sportbook.test` |
+| Pemilik Lapangan | `owner@sportbook.test` (juga `owner2@…`, `owner3@…`) |
+| Pelanggan | `customer@sportbook.test` (juga `dimas@…`, `nadia@…`, `fajar@…`) |
+
+Halaman login menyediakan tombol pengisi otomatis untuk ketiga role.
+
+## Struktur Singkat
+
+```
+app/Http/Controllers      Controller publik, pelanggan, Owner/, Admin/
+app/Http/Middleware       RoleMiddleware (admin | owner | customer)
+app/Models                User, Venue, Court, Category, Booking, Payment, Review
+app/Support               Stats (data grafik), Pdf (DomPDF), Rupiah
+database/migrations       Skema database
+database/seeders         Data awal (akun, kategori, tempat, riwayat booking)
+resources/views           Blade: layouts, partials, public, customer, owner, admin, pdf
+public/css/sportbook.css  Sistem desain Liquid Glass dari referensi
+routes/web.php            Seluruh rute
+```
+
+## Catatan
+
+- Pembayaran bersifat **simulasi** (tidak ada gateway nyata); status pembayaran tersimpan di tabel `payments`.
+- Foto contoh pada data seeder memakai URL eksternal; jika gagal dimuat, kartu menampilkan latar gradasi dan ikon olahraga.
+- Konfigurasi lain memakai default framework Laravel 13; `config/app.php` hanya menimpa nama dan zona waktu (Asia/Jakarta).
